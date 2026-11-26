@@ -1,0 +1,70 @@
+// chip.song - "Pixel Quest": a chiptune march in C major with pulse lead,
+// triangle bass, arpeggiated chords and the chiptune kit.
+
+song "Pixel Quest" {
+    bpm = 150; groove = straight; volume = 108;
+    delay = 3, 40, 30; comp = 110, 2; clip = 5;
+}
+
+kit "chiptune";
+
+inst 2 lead "Pulse" { pw = 30; lfo = pitch, 50, 6; adsr = 0, 50, 80, 20; send = 30; vol = 78; }
+inst 3 chiparp "Arp maj" { chord = major; arp = up, 4, 50, 1; vol = 60; }
+inst 6 chiparp "Arp min" { chord = minor; arp = up, 4, 50, 1; vol = 60; }
+inst 4 pluck "Tri bass" { wave = tri; adsr = 0, 50, 90, 10; filter = off, 127, 0; fenv = 0, 0, 0; send = 0; vol = 115; }
+inst 5 pwm "Harmony" { pw = 50; pwm = 20, 60; unison = 1, 0; vol = 55; }
+
+track 1 "Kick"  { inst = 1; vol = 115; }
+track 2 "Snare" { inst = 1; vol = 100; }
+track 3 "Hats"  { inst = 1; vol = 70; }
+track 4 "Lead"  { inst = 2; vol = 100; }
+track 5 "Arp"   { inst = 3; vol = 90; pan = 15; }
+track 6 "Bass"  { inst = 4; vol = 110; }
+track 7 "Harm"  { inst = 5; vol = 80; pan = -15; }
+track 8 "Fx"    { inst = 1; vol = 80; }
+
+pattern 0 {
+    length = 32;
+    for (i = 0; i < 32; i += 8) { note(i, 1, KCK, 0, 120); note(i + 4, 2, SNR, 0, 110); }
+    20: 1 KCK v100;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 60 + (i % 4 == 0) * 30);
+    0: 5 C-4 l8;  8: 5 F-4 l8;  16: 5 A-3 06 l8;  24: 5 G-3 l8;
+    for (i = 0; i < 32; i += 4) note(i, 6, (i < 8) * 48 + (i >= 8 && i < 16) * 41 + (i >= 16 && i < 24) * 45 + (i >= 24) * 43, 0, 110, 2);
+    for (i = 2; i < 32; i += 4) note(i, 6, (i < 8) * 60 + (i >= 8 && i < 16) * 53 + (i >= 16 && i < 24) * 57 + (i >= 24) * 55, 0, 90, 1);
+}
+
+pattern 1 {
+    length = 32;
+    for (i = 0; i < 32; i += 8) { note(i, 1, KCK, 0, 120); note(i + 4, 2, SNR, 0, 110); }
+    20: 1 KCK v100;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 60 + (i % 4 == 0) * 30);
+    0: 5 C-4 l8;  8: 5 F-4 l8;  16: 5 A-3 06 l8;  24: 5 G-3 l8;
+    for (i = 0; i < 32; i += 4) note(i, 6, (i < 8) * 48 + (i >= 8 && i < 16) * 41 + (i >= 16 && i < 24) * 45 + (i >= 24) * 43, 0, 110, 2);
+    0: 4 G-4 l3;  3: 4 G-4 l1;  4: 4 C-5 l4;  8: 4 A-4 l3;  11: 4 C-5 l1;  12: 4 F-5 l4;
+    16: 4 E-5 l3;  19: 4 D-5 l1;  20: 4 C-5 l4;  24: 4 B-4 l2;  26: 4 C-5 l2;  28: 4 D-5 l4;
+    0: 7 E-4 l8;  8: 7 F-4 l8;  16: 7 E-4 l8;  24: 7 D-4 l8;
+}
+
+pattern 2 {
+    length = 32;
+    for (i = 0; i < 32; i += 8) { note(i, 1, KCK, 0, 120); note(i + 4, 2, SNR, 0, 110); }
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 60 + (i % 4 == 0) * 30);
+    0: 5 F-4 l8;  8: 5 G-4 l8;  16: 5 E-4 06 l8;  24: 5 A-3 06 l8;
+    for (i = 0; i < 32; i += 4) note(i, 6, (i < 8) * 41 + (i >= 8 && i < 16) * 43 + (i >= 16 && i < 24) * 40 + (i >= 24) * 45, 0, 110, 2);
+    0: 4 A-5 l2;  2: 4 G-5 l2;  4: 4 F-5 l4;  8: 4 G-5 l2;  10: 4 A-5 l2;  12: 4 B-5 l4;
+    16: 4 G-5 l6;  22: 4 E-5 l2;  24: 4 C-5 l8;
+    28: 8 ZAP v90;  30: 8 ZP2 v90;
+}
+
+pattern 3 {
+    length = 16;
+    0: 1 KCK;  4: 1 KCK;  8: 1 KCK;
+    fill(2, 8, SNR, 0);
+    for (i = 0; i < 16; i += 2) note(i, 3, CHH, 0, 70);
+    0: 5 G-3 l16;
+    0: 6 G-2 l4;  4: 6 G-2 l4;  8: 6 G-2 l2;  10: 6 A-2 l2;  12: 6 B-2 l4;
+    0: 4 D-5 l2;  2: 4 B-4 l2;  4: 4 G-4 l4;  8: 4 D-5 l2;  10: 4 F-5 l2;  12: 4 G-5 l4;
+}
+
+chain 0 { 0, 1, 1, 2, 1, 3 }
+order { 0 }

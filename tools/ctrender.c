@@ -5,6 +5,7 @@
  *   ctrender --roundtrip SONG                        parse, write, parse, compare
  *   ctrender --demo OUT.wav                          the built-in demo song
  *   ctrender --install                               kit samples + loop into the SD root
+ *   ctrender --pad KIT N RATE OUT.wav                one pad of a built-in kit, offline (with room)
  *
  * Paths are host paths; the "SD card" root is $CALCIDE_ROOT (default ./sdroot).
  */
@@ -47,6 +48,22 @@ int main(int argc, char **argv)
         int n = kit_install_samples(iprog);
         printf("%d files\n", n);
         return n > 0 ? 0 : 1;
+    }
+    if (argc >= 6 && !strcmp(argv[1], "--pad")) {
+        Kit k;
+        int rate = atoi(argv[4]), n, pad = atoi(argv[3]) - 1, i;
+        int16_t *pcm;
+        void *f;
+        int32_t buf[2];
+        if (!kit_builtin(&k, argv[2]) || pad < 0 || pad >= CT_PADS) { fprintf(stderr, "no such kit/pad\n"); return 1; }
+        pcm = (int16_t *)malloc(sizeof(int16_t) * (size_t)rate * 3);
+        n = drum_render(&k.pad[pad], rate, pcm, rate * 3);
+        f = wav_create(argv[5], rate, 1, 16);
+        if (!f) return 1;
+        for (i = 0; i < n; i++) { buf[0] = buf[1] = (int32_t)pcm[i] << 8; wav_write(f, buf, 1, 1, 16); }
+        wav_finish(f);
+        printf("%s\n", k.pad[pad].name);
+        return 0;
     }
     if (argc >= 3 && !strcmp(argv[1], "--roundtrip")) {
         char *t = slurp(argv[2]), *a, *b;

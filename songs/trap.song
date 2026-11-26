@@ -1,0 +1,56 @@
+// trap.song - "Neon 808": half-time trap at 140 BPM. A long, tuned 808
+// kick, hi-hat rolls with the R (retrigger) effect, FM bells and a sub
+// that glides between notes.
+
+song "Neon 808" {
+    bpm = 140; groove = straight; volume = 112;
+    delay = 6, 55, 40; comp = 92, 4; clip = 25;
+}
+
+kit "trap" {
+    base = "808";
+    pad 1 = kick { name = "808"; tune = -7; decay = 127; tone = 25; level = 127; }
+    pad 2 = snare { name = "SNR"; tune = 3; decay = 60; tone = 70; level = 58; }
+    pad 3 = clap { name = "CLP"; decay = 70; level = 85; }
+}
+
+inst 2 fmbell "Bell" { send = 70; vol = 72; }
+inst 3 subbass "Glide" { glide = 40; adsr = 0, 90, 100, 30; sub = 60; drive = 25; vol = 120; }
+inst 4 pad "Choir" { chord = minor; adsr = 60, 80, 90, 80; cutoff = 50; lfo = cutoff, 8, 30; vol = 55; send = 50; }
+
+track 1 "808"   { inst = 1; vol = 104; }
+track 2 "Snare" { inst = 1; vol = 105; }
+track 3 "Hats"  { inst = 1; vol = 80; pan = 10; }
+track 4 "OpnHat" { inst = 1; vol = 70; pan = -10; }
+track 5 "Bell"  { inst = 2; vol = 90; pan = 18; }
+track 6 "Sub"   { inst = 3; vol = 92; }
+track 7 "Choir" { inst = 4; vol = 85; }
+track 8 "Perc"  { inst = 1; vol = 75; pan = -18; }
+
+pattern 0 {
+    length = 32;
+    0: 1 808;  11: 1 808 v100;  20: 1 808;  27: 1 808 v90;
+    8: 2 SNR;  24: 2 SNR;  24: 8 CLP v80;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 70 + (i % 4 == 0) * 25);
+    6: 3 CHH R03 v90;  14: 3 CHH R04 v100;  22: 3 CHH R02;  30: 3 CHH R06 v110;
+    18: 4 OHH v80;
+    0: 6 C#2 l10;  11: 6 C#2 l8;  20: 6 E-2 l6;  27: 6 B-1 l5;
+    0: 7 C#4 l16;  16: 7 A-3 l16;
+}
+
+pattern 1 {
+    length = 32;
+    0: 1 808;  11: 1 808 v100;  20: 1 808;  27: 1 808 v90;
+    8: 2 SNR;  24: 2 SNR;  24: 8 CLP v80;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 70 + (i % 4 == 0) * 25);
+    6: 3 CHH R03 v90;  14: 3 CHH R04 v100;  30: 3 CHH R08 v115;
+    18: 4 OHH v80;
+    0: 6 C#2 l10;  11: 6 C#2 l8;  20: 6 E-2 l6;  27: 6 B-1 l5;
+    0: 5 G#5;  3: 5 E-5;  6: 5 C#5;  8: 5 G#5;  12: 5 B-5;  14: 5 G#5;
+    16: 5 F#5;  19: 5 E-5;  22: 5 C#5;  24: 5 E-5;  28: 5 D#5;  30: 5 C#5;
+    0: 7 C#4 l16;  16: 7 A-3 l16;
+    euclid(8, 3, 8, 2, RIM, 0, 70);
+}
+
+chain 0 { 0, 1, 1, 0, 1 }
+order { 0 }

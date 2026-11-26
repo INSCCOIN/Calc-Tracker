@@ -155,7 +155,8 @@ static void next(Lx *L)
     L->text[1] = 0;
     /* two-character operators */
     if ((p[0] == '+' && p[1] == '=') || (p[0] == '-' && p[1] == '=') || (p[0] == '+' && p[1] == '+') ||
-        (p[0] == '<' && p[1] == '=') || (p[0] == '>' && p[1] == '=') || (p[0] == '=' && p[1] == '=') || (p[0] == '!' && p[1] == '=')) {
+        (p[0] == '<' && p[1] == '=') || (p[0] == '>' && p[1] == '=') || (p[0] == '=' && p[1] == '=') || (p[0] == '!' && p[1] == '=') ||
+        (p[0] == '&' && p[1] == '&') || (p[0] == '|' && p[1] == '|')) {
         L->text[1] = p[1]; L->text[2] = 0; p++;
     }
     L->p = p + 1;
@@ -227,8 +228,8 @@ static long expr(Lx *L)
     }
 }
 
-/* comparisons (inside parentheses): 1 or 0 */
-static long cmp_expr(Lx *L)
+/* comparisons, && and || (inside parentheses): 1 or 0 */
+static long rel_expr(Lx *L)
 {
     long a = expr(L), b;
     if (accept(L, "==")) { b = expr(L); return a == b; }
@@ -238,6 +239,16 @@ static long cmp_expr(Lx *L)
     if (accept(L, "<")) { b = expr(L); return a < b; }
     if (accept(L, ">")) { b = expr(L); return a > b; }
     return a;
+}
+
+static long cmp_expr(Lx *L)
+{
+    long a = rel_expr(L);
+    for (;;) {
+        if (accept(L, "&&")) { long b = rel_expr(L); a = a && b; }
+        else if (accept(L, "||")) { long b = rel_expr(L); a = a || b; }
+        else return a;
+    }
 }
 
 /* a note value: C-4, OFF, ---, padN, a pad name of the kit, or a number */

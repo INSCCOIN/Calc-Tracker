@@ -1,0 +1,50 @@
+// house.song - "Deep Hours": deep house at 122 BPM. Off-beat hats,
+// minor-seventh stabs, a shuffled shaker and a plucky bass in F minor.
+
+song "Deep Hours" {
+    bpm = 122; swing = 22; groove = swing; volume = 110;
+    delay = 3, 65, 45; comp = 95, 3; clip = 12;
+}
+
+kit "909";
+
+inst 2 pluck "Stab" { wave = saw; chord = min7; cutoff = 50; res = 40; fenv = 35, 0, 35; unison = 2, 14; adsr = 0, 45, 0, 40; send = 55; vol = 70; }
+inst 3 bass "Bass" { wave = pulse; pw = 40; cutoff = 40; res = 35; fenv = 30, 0, 30; sub = 70; adsr = 0, 40, 40, 15; vol = 110; }
+inst 4 pad "Pad" { chord = min7; adsr = 80, 90, 100, 90; cutoff = 40; vol = 50; send = 40; }
+inst 5 fmbell "Keys" { fm = 2, 40, 60; adsr = 0, 70, 30, 50; send = 50; vol = 65; }
+
+track 1 "Kick"  { inst = 1; vol = 125; }
+track 2 "Clap"  { inst = 1; vol = 100; }
+track 3 "Hats"  { inst = 1; vol = 85; pan = 10; }
+track 4 "Shaker" { inst = 1; vol = 70; pan = -15; }
+track 5 "Stab"  { inst = 2; vol = 95; }
+track 6 "Bass"  { inst = 3; vol = 110; }
+track 7 "Pad"   { inst = 4; vol = 85; }
+track 8 "Keys"  { inst = 5; vol = 85; pan = 20; }
+
+pattern 0 {
+    length = 32;
+    for (i = 0; i < 32; i += 4) note(i, 1, KCK, 0, 125);
+    for (i = 4; i < 32; i += 8) note(i, 2, CLP, 0, 105);
+    for (i = 2; i < 32; i += 4) note(i, 3, OHH, 0, 85);
+    for (i = 0; i < 32; i++) note(i, 4, SHK, 0, 50 + (i % 4 == 2) * 30, 0, 90);
+    0: 6 F-1 l2;  3: 6 F-1 l1;  6: 6 G#1 l2;  10: 6 F-1 l2;  14: 6 D#1 l2;
+    16: 6 C#1 l2;  19: 6 C#1 l1;  22: 6 D#1 l2;  26: 6 F-1 l2;  30: 6 C-2 l2;
+    0: 7 F-3 l16;  16: 7 C#3 l16;
+}
+
+pattern 1 {
+    length = 32;
+    for (i = 0; i < 32; i += 4) note(i, 1, KCK, 0, 125);
+    for (i = 4; i < 32; i += 8) note(i, 2, CLP, 0, 105);
+    for (i = 2; i < 32; i += 4) note(i, 3, OHH, 0, 85);
+    for (i = 0; i < 32; i++) note(i, 4, SHK, 0, 50 + (i % 4 == 2) * 30, 0, 90);
+    0: 6 F-1 l2;  3: 6 F-1 l1;  6: 6 G#1 l2;  10: 6 F-1 l2;  14: 6 D#1 l2;
+    16: 6 C#1 l2;  19: 6 C#1 l1;  22: 6 D#1 l2;  26: 6 F-1 l2;  30: 6 C-2 l2;
+    3: 5 F-3;  7: 5 F-3 v90;  11: 5 G#3;  19: 5 C#3;  23: 5 C#3 v90;  27: 5 D#3;
+    0: 8 C-5;  6: 8 G#4;  10: 8 C-5;  14: 8 D#5;  16: 8 C#5;  22: 8 G#4;  26: 8 F-4;
+    0: 7 F-3 l16;  16: 7 C#3 l16;
+}
+
+chain 0 { 0, 0, 1, 1, 1, 0 }
+order { 0 }

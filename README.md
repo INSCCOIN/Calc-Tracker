@@ -29,10 +29,43 @@ Hold BOOTSEL while plugging the Pico in over USB (or type `bootsel` in an older 
 ## First boot
 
 1. On first boot, Calc-Tracker writes `/CT/calctracker.conf` with every setting.
-2. Type `install` at the prompt. This writes the demo songs to `/CT/WIP`, renders the acoustic and 808 kits to WAV in `/CT/samples/kits`, adds an example kit to `/CT/kits` and a drum loop to `/CT/loops`.
+2. Type `install` at the prompt. This writes the eight demo songs to `/CT/WIP`, renders the acoustic and 808 kits to WAV in `/CT/samples/kits`, adds example kits to `/CT/kits` and a drum loop to `/CT/loops`.
 3. Type `t` (or `tracker`) to open the tracker, and press **Enter** to play the pattern or **F5** to play the whole song. **F10** (or **Ctrl+Q**) goes back to the command line.
 
 By default it starts straight in the tracker (`boot_tracker = 1`). Holding **Esc** at power-on gives safe mode, which skips the clock change and autoexec.
+
+## Demo songs
+
+`install` writes these to `/CT/WIP`. Open one with Ctrl+O in the tracker, or with `play /CT/WIP/NAME.song`.
+
+| Song | Style | Shows off |
+|---|---|---|
+| `demo.song` | A minor groove, 120 BPM | every part of a song: drums, bass, lead, chords, acid, arp |
+| `acid.song` | *Acid Factory*: acid house, 128 | 909 kit, 303-style glide and resonance, a filter sweep written as a `for` loop of `Cxx` effects |
+| `house.song` | *Deep Hours*: deep house, 122 | swing, minor-seventh stabs, FM keys, shuffled shaker |
+| `lofi.song` | *Rainy Tape*: lofi hip hop, 84 | lofi kit, heavy swing, maj7/min7 keys, master bitcrush and downsampling |
+| `trap.song` | *Neon 808*: trap, 140 | a custom kit with a long tuned 808, hi-hat rolls with the `R` effect, a gliding sub |
+| `dnb.song` | *Breakline*: drum & bass, 172 | acoustic (sample-based) kit, ghost notes with probability, a detuned reese bass |
+| `chip.song` | *Pixel Quest*: chiptune, 150 | chiptune kit, pulse lead, arpeggiated chords, triangle bass |
+| `euclid.song` | Euclidean rhythms, 104 | `euclid()` on every drum track, shuffle groove, FM bass, chain transposes |
+
+## Sample library
+
+The `sdcard/` folder in this repository holds a ready-made library of 135 WAVs, all rendered by the Calc-Tracker engine (mono, 16-bit, 22.05 kHz, trimmed and normalised). **Copy `sdcard/CT` onto the root of the SD card**; it merges with the `/CT` folder the firmware makes.
+
+| Folder | What's there |
+|---|---|
+| `/CT/samples/drums/{808,909,lofi,chiptune,acoustic}/` | all 16 pads of every kit (80 hits) |
+| `/CT/samples/synth/` | one-shots of every synth preset at two pitches (bass, acid, fmbass, subbass, lead, pluck, fmbell, pwm, pad, power, chiparp, noise) |
+| `/CT/samples/stabs/` | C chord stabs and pad chords: major, minor, maj7, min7, sus4, power |
+| `/CT/samples/fx/` | riser, downlifter, impact, laser, sweep up, zap down, coin, vinyl crackle |
+| `/CT/loops/` | 2-bar loops cut to the exact length: boombap 90, house 124, techno 130, trap 140, breakbeat 172, lofi 84, chip 150, funk 105, dembow 95, plus acid, reese, chip-arp and lofi-keys loops |
+
+To use them:
+- **Loops:** in the sampler (F9), `o` imports a loop, `s` slices it across the pads, and `i` turns a sample into an instrument.
+- **Library kit:** `kit load /CT/kits/library.kit` loads a kit built from the library samples.
+
+`tools/make_library.py` rebuilds the library.
 
 ## The tracker
 

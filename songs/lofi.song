@@ -1,0 +1,49 @@
+// lofi.song - "Rainy Tape": slow, swung, bit-crushed keys in C major.
+// Two keyboard instruments share a sound: 02 plays maj7 chords, 05 min7.
+
+song "Rainy Tape" {
+    bpm = 84; swing = 46; groove = swing; volume = 112;
+    delay = 3, 70, 50; comp = 90, 3; clip = 15; crush = 12; downsample = 2;
+}
+
+kit "lofi";
+
+inst 2 pad "Keys maj7" { wave = tri; chord = maj7; adsr = 2, 75, 60, 55; cutoff = 55; unison = 2, 10; crush = 10; send = 40; vol = 72; }
+inst 5 pad "Keys min7" { wave = tri; chord = min7; adsr = 2, 75, 60, 55; cutoff = 55; unison = 2, 10; crush = 10; send = 40; vol = 72; }
+inst 3 pluck "Melody" { crush = 11; send = 65; vol = 82; lfo = pitch, 30, 4; }
+inst 4 subbass "Bass" { glide = 15; vol = 112; }
+
+track 1 "Kick"  { inst = 1; vol = 120; }
+track 2 "Snare" { inst = 1; vol = 100; }
+track 3 "Hats"  { inst = 1; vol = 80; pan = 15; }
+track 4 "Vinyl" { inst = 1; vol = 60; }
+track 5 "Keys"  { inst = 2; vol = 95; send = 25; }
+track 6 "Melody" { inst = 3; vol = 90; pan = -15; }
+track 7 "Bass"  { inst = 4; vol = 110; }
+track 8 "Shaker" { inst = 1; vol = 70; pan = -20; }
+
+pattern 0 {
+    length = 32;
+    0: 1 KCK;  6: 1 KCK v90;  10: 1 KCK v110;  16: 1 KCK;  22: 1 KCK v90;  26: 1 KCK v100;
+    for (i = 4; i < 32; i += 8) note(i, 2, SNR, 0, 105);
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 55 + (i % 4 == 0) * 25, 0, 85);
+    for (i = 0; i < 32; i += 8) note(i, 4, VIN, 0, 70);
+    0: 5 F-3 02 l7;  8: 5 E-3 05 l7;  16: 5 D-3 05 l7;  24: 5 C-3 02 l7;
+    0: 7 F-1 l6;  8: 7 E-1 l6;  16: 7 D-1 l6;  24: 7 C-1 l4;  29: 7 G-1 l3;
+}
+
+pattern 1 {
+    length = 32;
+    0: 1 KCK;  6: 1 KCK v90;  10: 1 KCK v110;  16: 1 KCK;  22: 1 KCK v90;  26: 1 KCK v100;
+    for (i = 4; i < 32; i += 8) note(i, 2, SNR, 0, 105);
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 55 + (i % 4 == 0) * 25, 0, 85);
+    euclid(8, 5, 16, 1, SHK, 0, 70);
+    for (i = 0; i < 32; i += 8) note(i, 4, VIN, 0, 70);
+    0: 5 F-3 02 l7;  8: 5 E-3 05 l7;  16: 5 D-3 05 l7;  24: 5 C-3 02 l7;
+    0: 7 F-1 l6;  8: 7 E-1 l6;  16: 7 D-1 l6;  24: 7 C-1 l4;  29: 7 G-1 l3;
+    0: 6 E-5 l3;  4: 6 G-5 l2;  6: 6 A-5 l4;  12: 6 G-5 l2;  14: 6 E-5 l2;
+    16: 6 D-5 l3;  20: 6 C-5 l2;  22: 6 D-5 l2;  24: 6 E-5 l6;  30: 6 C-5 l2;
+}
+
+chain 0 { 0, 1, 1, 0 }
+order { 0 }

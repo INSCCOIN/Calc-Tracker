@@ -1,0 +1,23 @@
+// library.kit - a kit built from the sample library (copy sdcard/CT onto
+// the SD card first). Pads mix the acoustic, 909, 808 and lofi samples; if
+// a file is missing the pad plays its drum model instead.
+// Load: 'kit load /CT/kits/library.kit' or Ctrl+O in the kit editor.
+
+kit "library" {
+    pad 1 = kick     { name = "KCK"; sample = "/CT/samples/drums/acoustic/01-kck.wav"; level = 120; }
+    pad 2 = snare    { name = "SNR"; sample = "/CT/samples/drums/acoustic/02-snr.wav"; level = 110; }
+    pad 3 = clap     { name = "CLP"; sample = "/CT/samples/drums/909/03-clp.wav"; level = 105; }
+    pad 4 = chat     { name = "CHH"; sample = "/CT/samples/drums/acoustic/04-chh.wav"; level = 90; choke = 1; }
+    pad 5 = ohat     { name = "OHH"; sample = "/CT/samples/drums/acoustic/05-ohh.wav"; level = 85; choke = 1; }
+    pad 6 = tom      { name = "LTM"; sample = "/CT/samples/drums/acoustic/06-ltm.wav"; level = 105; }
+    pad 7 = tom      { name = "HTM"; sample = "/CT/samples/drums/acoustic/08-htm.wav"; level = 105; }
+    pad 8 = kick     { name = "808"; sample = "/CT/samples/drums/808/01-kck.wav"; level = 120; }
+    pad 9 = kick     { name = "909"; sample = "/CT/samples/drums/909/01-kck.wav"; level = 120; }
+    pad 10 = snare   { name = "LSN"; sample = "/CT/samples/drums/lofi/02-snr.wav"; level = 105; }
+    pad 11 = crash   { name = "CRS"; sample = "/CT/samples/drums/acoustic/11-crs.wav"; level = 85; }
+    pad 12 = ride    { name = "RID"; sample = "/CT/samples/drums/acoustic/12-rid.wav"; level = 80; }
+    pad 13 = shaker  { name = "SHK"; sample = "/CT/samples/drums/acoustic/13-shk.wav"; level = 80; }
+    pad 14 = conga   { name = "CNG"; sample = "/CT/samples/drums/acoustic/14-cng.wav"; level = 95; }
+    pad 15 = cowbell { name = "COW"; sample = "/CT/samples/drums/808/10-cow.wav"; level = 80; }
+    pad 16 = zap     { name = "ZAP"; sample = "/CT/samples/fx/laser.wav"; level = 90; }
+}

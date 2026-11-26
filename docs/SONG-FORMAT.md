@@ -139,7 +139,7 @@ pattern 0 {
 | `V` | volume |
 | `W` | pulse width |
 
-**Expressions** use `+ - * / %` and brackets. Comparisons (`== != < > <= >=`) give 1 or 0 inside brackets. A `for` loop needs its own variable, a condition, and `++`, `+=` or `-=`.
+**Expressions** use `+ - * / %` and brackets. Comparisons (`== != < > <= >=`) and `&&` `||` give 1 or 0 inside brackets. A `for` loop needs its own variable, a condition, and `++`, `+=` or `-=`.
 
 ### `chain`, `order`, `scene`
 

@@ -1,0 +1,60 @@
+// dnb.song - "Breakline": drum & bass at 172 BPM with the acoustic kit
+// (sample-based after 'install'), a detuned reese bass and a pad.
+
+song "Breakline" {
+    bpm = 172; groove = straight; volume = 112;
+    delay = 3, 50, 35; comp = 95, 4; clip = 18;
+}
+
+kit "acoustic";
+
+inst 2 bass "Reese" { wave = saw; unison = 3, 24; sub = 95; cutoff = 30; res = 30; fenv = 10, 0, 60; lfo = cutoff, 9, 22; drive = 30; vol = 105; }
+inst 3 pad "Atmos" { chord = min7; adsr = 70, 90, 100, 90; cutoff = 45; lfo = cutoff, 6, 35; send = 60; vol = 60; }
+inst 4 fmbell "Ping" { send = 80; vol = 55; }
+
+track 1 "Kick"  { inst = 1; vol = 120; }
+track 2 "Snare" { inst = 1; vol = 115; }
+track 3 "Hats"  { inst = 1; vol = 80; pan = 12; }
+track 4 "Ride"  { inst = 1; vol = 70; pan = -12; }
+track 5 "Reese" { inst = 2; vol = 110; }
+track 6 "Atmos" { inst = 3; vol = 85; }
+track 7 "Ping"  { inst = 4; vol = 80; pan = 20; }
+track 8 "Ghost" { inst = 1; vol = 70; }
+
+// the two-step break
+pattern 0 {
+    length = 32;
+    0: 1 KCK;  10: 1 KCK v110;  16: 1 KCK v120;  26: 1 KCK v105;
+    8: 2 SNR;  24: 2 SNR;
+    7: 8 SNR v45 p60;  14: 8 SNR v50;  21: 8 SNR v40 p50;  30: 8 SNR v55;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 65 + (i % 4 == 2) * 30);
+    0: 6 F-3 l16;  16: 6 D#3 l16;
+    0: 5 F-1 l6;  8: 5 F-1 l2;  12: 5 G#1 l4;  16: 5 D#1 l8;  26: 5 C-1 l6;
+}
+
+// the drop: ride, bells, a busier bass
+pattern 1 {
+    length = 32;
+    0: 1 KCK;  10: 1 KCK v110;  16: 1 KCK v120;  26: 1 KCK v105;
+    8: 2 SNR;  24: 2 SNR;  31: 2 SNR v70;
+    7: 8 SNR v45 p60;  14: 8 SNR v50;  21: 8 SNR v40 p50;
+    for (i = 0; i < 32; i += 2) note(i, 3, CHH, 0, 65 + (i % 4 == 2) * 30);
+    for (i = 0; i < 32; i += 4) note(i, 4, RID, 0, 75);
+    0: 5 F-1 l3;  3: 5 F-2 l1;  4: 5 F-1 l4;  8: 5 G#1 l2;  10: 5 F-1 l2;  12: 5 C-2 l4;
+    16: 5 D#1 l6;  22: 5 D#2 l2;  24: 5 C-1 l4;  28: 5 D#1 l4;
+    0: 7 C-6;  6: 7 G#5;  12: 7 D#5;  16: 7 C-6;  22: 7 A#5;  28: 7 G-5;
+    0: 6 F-3 l16;  16: 6 D#3 l16;
+}
+
+pattern 2 {
+    length = 32;
+    0: 1 KCK;  16: 1 KCK;  24: 1 KCK v100;
+    fill(2, 16, SNR, 1);
+    for (i = 0; i < 16; i += 2) note(i, 3, CHH, 0, 80);
+    0: 6 C#3 l32;
+    0: 5 C#1 l12;  16: 5 C-1 l16;
+    30: 4 CRS v110;
+}
+
+chain 0 { 0, 0, 1, 1, 0, 1, 2 }
+order { 0 }
