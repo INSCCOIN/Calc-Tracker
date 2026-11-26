@@ -1,0 +1,4 @@
+build-*/
+sdroot/
+*.raw
+__pycache__/

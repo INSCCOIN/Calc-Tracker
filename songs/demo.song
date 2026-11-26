@@ -1,0 +1,89 @@
+// demo.song - the Calc-Tracker demo: A minor, 120 BPM.
+// Every block here can be typed by hand; the tracker reads and writes the
+// same language. Rows are 1/16 steps; tracks are 1-8; pads are pad1-pad16
+// (or the kit's pad names: KCK SNR CHH ...).
+
+song "Demo" {
+    bpm = 120; swing = 18; groove = swing; scale = 4;
+    volume = 112; delay = 3, 55, 40; comp = 96, 3; clip = 10;
+}
+
+kit "808";
+
+inst 2 bass "Bass" { cutoff = 34; res = 55; fenv = 42, 0, 40; sub = 80; }
+inst 3 lead "Lead" { pw = 36; adsr = 0, 60, 70, 35; lfo = pitch, 42, 5; send = 45; }
+inst 4 pad "Chords" { chord = minor; unison = 2, 16; vol = 62; }
+inst 5 acid "Acid" { cutoff = 26; res = 110; glide = 28; }
+inst 6 fmbass "FM" { }
+inst 7 chiparp "Arp" { chord = minor; arp = up, 4, 55, 2; vol = 55; send = 50; }
+
+track 1 "Kick"   { inst = 1; vol = 120; }
+track 2 "Snare"  { inst = 1; vol = 105; }
+track 3 "Hats"   { inst = 1; vol = 90; pan = 10; }
+track 4 "Bass"   { inst = 2; vol = 110; }
+track 5 "Lead"   { inst = 3; vol = 95; pan = -12; }
+track 6 "Chords" { inst = 4; vol = 90; pan = 8; send = 20; }
+track 7 "Acid"   { inst = 5; vol = 95; }
+track 8 "Arp"    { inst = 7; vol = 80; pan = -20; }
+
+// the groove: kick on the beat, snare on 2 and 4, hats as 8ths
+pattern 0 {
+    length = 16;
+    for (i = 0; i < 16; i += 4) note(i, 1, KCK, 0, 120);
+    4: 2 SNR v110;
+    12: 2 SNR v115;
+    for (i = 0; i < 16; i += 2) note(i, 3, CHH, 0, 70 + (i % 4) * 8);
+    14: 3 OHH v80;
+    0: 4 A-1 l2;
+    3: 4 A-1 v90;
+    6: 4 C-2 l2;
+    8: 4 A-1 l2;
+    11: 4 G-1 v95;
+    14: 4 E-1 l2;
+}
+
+// the same groove with a lead and chords
+pattern 1 {
+    length = 16;
+    for (i = 0; i < 16; i += 4) note(i, 1, KCK, 0, 120);
+    euclid(3, 7, 16, 0, CHH, 0, 75);
+    4: 2 SNR v110;
+    12: 2 SNR v115;
+    15: 2 CLP v70 p50;
+    0: 4 A-1 l2;  3: 4 A-1 v90;  6: 4 C-2 l2;  8: 4 D-2 l2;  11: 4 D-2 v95;  14: 4 E-1 l2;
+    0: 5 E-4 l3;
+    4: 5 G-4 l2;
+    6: 5 A-4 l5;
+    12: 5 C-5 l2;
+    14: 5 B-4 l2;
+    0: 6 A-3 l8;
+    8: 6 D-3 l8;
+}
+
+// breakdown: acid line and the arpeggiator
+pattern 2 {
+    length = 16;
+    0: 1 KCK v120;  8: 1 KCK v110;
+    12: 2 CLP v100;
+    for (i = 0; i < 16; i++) note(i, 3, CHH, 0, 50 + (i % 4 == 2) * 30, 0, 80);
+    0: 7 A-2 v120;  2: 7 A-3 v90;  3: 7 A-2;  5: 7 C-3 v110;  6: 7 A-2;
+    8: 7 E-3 v120 C50;  10: 7 A-2;  11: 7 G-2 v100;  13: 7 A-3 v90;  14: 7 C-3;
+    0: 8 A-4 l8;
+    8: 8 F-4 l8;
+}
+
+// a fill to finish the phrase
+pattern 3 {
+    length = 16;
+    0: 1 KCK v120;  4: 1 KCK v110;  8: 1 KCK v120;
+    fill(2, 8, SNR);
+    for (i = 0; i < 8; i += 2) note(i, 3, CHH, 0, 80);
+    0: 4 A-1 l4;  6: 4 G-1 l2;  8: 4 F-1 l4;  12: 4 E-1 l4;
+    0: 6 F-3 l8;  8: 6 E-3 l8;
+    15: 5 --- T78;
+}
+
+chain 0 { 0, 0, 1, 1, 2, 2, 1, 3 }
+order { 0 }
+scene 1 { pattern = 0; mutes = 0x00; }
+scene 2 { pattern = 2; mutes = 0x10; }
