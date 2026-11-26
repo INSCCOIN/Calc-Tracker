@@ -253,6 +253,7 @@ static int chord_notes(int chord, int root, uint8_t *out)
 
 static int32_t step_len;            /* samples per step (Q0) */
 static uint32_t step_len_q16;
+static void compute_step_len(void);
 
 static void voice_setup_osc(Voice *v, int nnotes, const uint8_t *notes)
 {
@@ -598,7 +599,7 @@ int drum_render(const Pad *p, int rate, int16_t *out, int max)
                 int L = rlen[j] * rate / 22050;
                 int32_t y = room[j][rp[j]];
                 if (L > 2048) L = 2048;
-                room[j][rp[j]] = s / 4 + (y * 3) / 4;
+                room[j][rp[j]] = s / 4 + (y * 5) / 8;
                 w += y;
                 if (++rp[j] >= L) rp[j] = 0;
             }
@@ -904,6 +905,7 @@ int looper_arm(int bars)
     if (bars < 1) bars = 1;
     if (bars > 8) bars = 8;
     looper_clear();
+    compute_step_len();
     len = step_len * g_song.steps_per_beat * 4 * bars;
     if (len <= 0) return 0;
     Lp.slot = smp_alloc("loop", len, R);
@@ -1217,6 +1219,7 @@ static void seq_step(void)
 
 static void process_cmds(void)
 {
+    compute_step_len();             /* tempo edits apply at once */
     while (cq_head != cq_tail) {
         Cmd c = cq[cq_head & 31];
         __sync_synchronize();
@@ -1307,7 +1310,7 @@ static inline int32_t soft_clip(int32_t x, int drive)
     {
         int32_t u2 = (u * u) >> 15;
         int32_t u3 = (u2 * u) >> 15;
-        return (3 * u - u3) >> 1;
+        return (((3 * u - u3) >> 1) * 31) >> 5;      /* ceiling -0.3 dB */
     }
 }
 
@@ -1336,8 +1339,8 @@ static void master_float(int32_t *l, int32_t *r, int n)
         if (b < -1) b = -1;
         a = 1.5f * a - 0.5f * a * a * a;
         b = 1.5f * b - 0.5f * b * b * b;
-        l[i] = (int32_t)(a * 32767.0f);
-        r[i] = (int32_t)(b * 32767.0f);
+        l[i] = (int32_t)(a * 31743.0f);
+        r[i] = (int32_t)(b * 31743.0f);
     }
 }
 #endif

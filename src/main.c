@@ -13,6 +13,7 @@
 #include "ui.h"
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static void banner(void)
 {
@@ -34,19 +35,30 @@ static void banner(void)
 
 static void splash(void)
 {
-    static const char *logo[] = {
-        "  ___      _         _____               _",
-        " / __|__ _| |__ ___ |_   _| _ __ _ __ __| |__",
-        "| (__/ _` | / _|___|  | || '_/ _` / _/ _| / /",
-        " \\___\\__,_|_\\__|      |_||_| \\__,_\\__\\__|_\\_\\",
+    /* a box in CP437 line characters, centred on the 40-column screen */
+    static const char *art[] = {
+        "\xC9\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xBB",
+        "\xBA                                 \xBA",
+        "\xBA     C A L C - T R A C K E R     \xBA",
+        "\xBA                                 \xBA",
+        "\xBA \xDB \xB0 \xB0 \xB0 \xDB \xB0 \xDB \xB0 \xDB \xB0 \xB0 \xB0 \xDB \xB0 \xB0 \xDB \xBA",
+        "\xBA                                 \xBA",
+        "\xC8\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xBC",
     };
     int i;
+    con_set_width(40);
     con_clear();
-    con_set_width(64);
-    for (i = 0; i < 4; i++) { con_gotoxy(8, 10 + i); con_set_fg(11); con_puts(logo[i]); }
-    con_gotoxy(20, 16); con_set_fg(14); con_puts("Calc-Tracker  " CT_VERSION);
-    con_gotoxy(14, 18); con_set_fg(7); con_puts("16-bit tracker & beat maker for the PicoCalc");
-    con_gotoxy(18, 20); con_set_fg(8); con_puts("Esc at power-on: safe mode");
+    for (i = 0; i < 7; i++) {
+        con_gotoxy(3, 9 + i);
+        con_set_fg(i == 2 ? 11 : i == 4 ? 13 : 9);
+        con_puts(art[i]);
+    }
+    con_set_fg(14);
+    con_gotoxy(15, 17); con_puts(CT_VERSION);
+    con_set_fg(7);
+    con_gotoxy(4, 19); con_puts("tracker & beat maker for PicoCalc");
+    con_set_fg(8);
+    con_gotoxy(7, 21); con_puts("Esc at power-on: safe mode");
     con_default_color();
     con_flush();
     hal_sleep_ms(g_conf.splash_ms);
@@ -68,7 +80,7 @@ int calcide_main(void)
     con_init();
     shell_init();
     if (!hal_safe_mode()) clock_idle();             /* the base clock (default 100 MHz) */
-    if (!hal_safe_mode() && g_conf.splash && !hal_batch()) splash();
+    if (!hal_safe_mode() && g_conf.splash && (!hal_batch() || getenv("CT_SPLASH"))) splash();
     if (fresh && vfs_mounted()) {
         vfs_mkdir("/CT");
         conf_save();

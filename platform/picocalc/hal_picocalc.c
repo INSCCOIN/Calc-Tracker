@@ -311,15 +311,27 @@ int hal_cpu_khz(void) { return (int)(clock_get_hz(clk_sys) / 1000u); }
 int hal_set_cpu_mhz(int mhz)
 {
     int was = hal_cpu_khz() / 1000;
+    uint vco, p1, p2;
     if (esc_boot) return 0;
     if (mhz == 0) mhz = DEFAULT_MHZ;           /* 0: the chip's own default */
-    if (mhz < 48 || mhz > 300) return 0;
-#if !PICO_RP2350
-    if (mhz > 250) return 0;
+#if PICO_RP2350
+    if (mhz < 48 || mhz > 300) return 0;       /* Calc-Tracker limit: 300 MHz */
+#else
+    if (mhz < 48 || mhz > 200) return 0;       /* Calc-Tracker limit: 200 MHz */
 #endif
     if (mhz == was) return 1;
+    /* not every frequency is reachable: try the nearest below */
+    while (mhz >= 48 && !check_sys_clock_khz((uint32_t)mhz * 1000u, &vco, &p1, &p2)) mhz--;
+    if (mhz < 48) return 0;
     /* raise the core voltage before speeding up */
-    if (mhz > DEFAULT_MHZ + 8) { vreg_set_voltage(mhz > 250 ? VREG_VOLTAGE_1_25 : VREG_VOLTAGE_1_15); sleep_ms(5); }
+    if (mhz > DEFAULT_MHZ + 8) {
+#if PICO_RP2350
+        vreg_set_voltage(mhz > 266 ? VREG_VOLTAGE_1_30 : mhz > 200 ? VREG_VOLTAGE_1_20 : VREG_VOLTAGE_1_15);
+#else
+        vreg_set_voltage(VREG_VOLTAGE_1_15);
+#endif
+        sleep_ms(5);
+    }
     if (!set_sys_clock_khz((uint32_t)mhz * 1000u, false)) return 0;
     /* and lower it again after slowing down */
     if (mhz <= DEFAULT_MHZ + 8) vreg_set_voltage(VREG_VOLTAGE_DEFAULT);
@@ -611,18 +623,23 @@ static void core1_main(void)
 
 static void pace(void)
 {
-    /* clk_sys * num / den = rate, num and den 16-bit: search the best */
+    /* clk_sys * num / den = rate, num and den 16-bit: the best
+     * continued-fraction convergent of rate / clk_sys */
     uint32_t clk = (uint32_t)clock_get_hz(clk_sys);
-    uint32_t best_n = 1, best_d = clk / (uint32_t)a_rate, d;
-    uint64_t best_err = ~0ull;
-    if (best_d > 65535) best_d = 65535;
-    for (d = 1; d <= 65535; d++) {
-        uint64_t n = ((uint64_t)a_rate * d + clk / 2) / clk;
-        uint64_t got, err;
-        if (n < 1 || n > 65535) continue;
-        got = (uint64_t)clk * n / d;
-        err = got > (uint64_t)a_rate ? got - (uint64_t)a_rate : (uint64_t)a_rate - got;
-        if (err < best_err) { best_err = err; best_n = (uint32_t)n; best_d = d; if (!err) break; }
+    uint32_t best_n = 1, best_d = clk / (uint32_t)a_rate;
+    {
+        uint64_t a = (uint64_t)a_rate, b = clk;          /* a / b */
+        uint64_t h0 = 0, h1 = 1, k0 = 1, k1 = 0;         /* convergents h/k */
+        while (b) {
+            uint64_t q = a / b, t, h2, k2;
+            h2 = q * h1 + h0; k2 = q * k1 + k0;
+            if (h2 > 65535 || k2 > 65535) break;
+            h0 = h1; h1 = h2; k0 = k1; k1 = k2;
+            t = a % b; a = b; b = t;
+        }
+        /* h1/k1 = num/den */
+        if (h1 >= 1 && k1 >= 1) { best_n = (uint32_t)h1; best_d = (uint32_t)k1; }
+        if (best_d > 65535) best_d = 65535;
     }
     dma_timer_set_fraction((uint)a_timer, (uint16_t)best_n, (uint16_t)best_d);
     /* the PWM carrier: as many bits as keep it above ~80 kHz */

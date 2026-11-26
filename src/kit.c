@@ -196,7 +196,7 @@ void kit_load_samples(Kit *k)
             snprintf(tag, sizeof tag, "kit:%.19s", vfs_basename(file));
             for (j = 0; j < CT_MAX_SAMPLES; j++) if (g_samples[j].used && !strcmp(g_samples[j].name, tag)) parent = j;
             if (parent < 0 && vfs_stat(file, 0, 0)) {
-                parent = smp_load_wav(file, 32000);
+                parent = smp_load_wav(file, eng_rate() > 22050 ? eng_rate() : 22050);
                 if (parent >= 0) snprintf(g_samples[parent].name, sizeof g_samples[parent].name, "%s", tag);
             }
             if (parent >= 0) {
@@ -206,8 +206,12 @@ void kit_load_samples(Kit *k)
             continue;
         }
         if (vfs_stat(file, 0, 0)) {
-            int s = smp_load_wav(file, 32000);
+            /* kit samples: no higher than the engine rate, silent tails cut */
+            int small = smp_pool_size() < 128 * 1024;     /* RP2040 */
+            int s = smp_load_wav(file, small && eng_rate() > 11025 ? 11025 : eng_rate());
             if (s >= 0) {
+                int long_pad = p->model == DM_CRASH || p->model == DM_RIDE || p->model == DM_OHAT;
+                smp_trim(s, g_samples[s].rate * (long_pad ? (small ? 7 : 12) : (small ? 3 : 6)) / 10);
                 snprintf(g_samples[s].name, sizeof g_samples[s].name, "pad:%d", i + 1);
                 p->slot = (int8_t)s;
             }

@@ -816,7 +816,7 @@ void view_sampler_draw(void)
         const Sample *s = &g_samples[list[top + i]];
         int l = SCR_BODY + i;
         scr_printf(l, 0, CA(COL_FG, COL_BG), "%02d %-17.17s %5.2fs %5d", list[top + i], s->name,
-                   (double)s->len / (s->rate ? s->rate : 1), s->rate);
+                   (double)s->len / (s->rate ? s->rate : 1), (int)s->rate);
         if (top + i == U.smp_row) scr_invert(l, 0, 40);
     }
     {
@@ -847,7 +847,7 @@ int view_sampler_key(int k)
         char path[VFS_PATH];
         if (!vfs_mounted()) { ui_msg("no SD card"); return 1; }
         if (ui_browse(g_conf.loop_dir, "wav", path, sizeof path, "Import")) {
-            int s = smp_load_wav(path, eng_rate() > 22050 ? eng_rate() : 22050);
+            int s = smp_load_wav(path, smp_pool_size() < 128 * 1024 ? 11025 : eng_rate());
             if (s >= 0) { snprintf(last_src, sizeof last_src, "%s", path); ui_msg("loaded %s into slot %d", vfs_basename(path), s); }
             else ui_msg("%s", smp_error());
         }

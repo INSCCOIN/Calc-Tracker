@@ -82,7 +82,7 @@ void conf_defaults(void)
     g_conf.width = 40;
     g_conf.font = 0;
     g_conf.fg = 7;  g_conf.bg = 0;           /* DOS: light gray on black */
-    g_conf.ed_fg = 15; g_conf.ed_bg = 1;     /* white on navy */
+    g_conf.ed_fg = 15; g_conf.ed_bg = 4;     /* white on blue */
     g_conf.ed_kw = 11;
     g_conf.ed_type = 14;
     g_conf.ed_str = 10;
@@ -123,10 +123,10 @@ void conf_defaults(void)
     /* tracker */
 #if defined(PICO_RP2040) && PICO_RP2040
     g_conf.cpu_mhz_play = 133;
-    g_conf.pool_kb = 64;
+    g_conf.pool_kb = 72;
 #else
     g_conf.cpu_mhz_play = 150;
-    g_conf.pool_kb = 224;
+    g_conf.pool_kb = 256;
 #endif
     g_conf.idle_clock = 1;
     g_conf.sample_rate = 16000;

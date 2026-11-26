@@ -483,3 +483,28 @@ int smp_slice_child(int parent, int k, int n)
     g_samples[c].used = 1;
     return c;
 }
+
+/* cut the silent tail (below about -50 dB) and cap the length; frees RAM */
+void smp_trim(int slot, int32_t max_len)
+{
+    Sample *sm;
+    int32_t i, last = 0;
+    int16_t *nd;
+    if (slot < 0 || slot >= CT_MAX_SAMPLES || !g_samples[slot].used || parent_of[slot] >= 0) return;
+    sm = &g_samples[slot];
+    for (i = 0; i < sm->len; i++) if (sm->data[i] > 100 || sm->data[i] < -100) last = i;
+    last += sm->rate / 200;                   /* 5 ms of tail */
+    if (max_len > 0 && last > max_len) last = max_len;
+    if (last >= sm->len || last < 16) return;
+    /* fade the last 5 ms so the cut does not click */
+    {
+        int32_t f = sm->rate / 200, k;
+        for (k = 0; k < f && last - 1 - k >= 0; k++) sm->data[last - 1 - k] = (int16_t)(sm->data[last - 1 - k] * k / f);
+    }
+    nd = (int16_t *)realloc(sm->data, sizeof(int16_t) * (size_t)last);
+    if (!nd) return;
+    pool_used -= (int)((sm->len - last) * (int32_t)sizeof(int16_t));
+    sm->data = nd;
+    sm->len = last;
+    if (sm->loop_end > last) sm->loop_end = last;
+}

@@ -259,6 +259,7 @@ int  smp_slice(int slot, int nslices, int first_pad, Kit *k);  /* equal or trans
 int  smp_slice_child(int parent, int k, int n);
 int  smp_stretch(int slot, int percent);     /* new slot, time-stretched */
 int  smp_reverse(int slot);
+void smp_trim(int slot, int32_t max_len);
 int  smp_normalize(int slot);
 const char *smp_error(void);
 

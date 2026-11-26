@@ -705,10 +705,10 @@ static void pat_statement(Lx *L, Pattern *p)
             long a[8]; int at[1] = {2}, n;
             next(L);
             n = fn_args(L, a, 8, at, 1);
-            expect(L, ";");
             if (n < 3) { fail(L, "note(row, track, NOTE [, inst, vel, len, prob])"); return; }
             put_note(L, p, (int)a[0], (int)a[1], (int)a[2], n > 3 ? (int)a[3] : -1, n > 4 ? (int)a[4] : -1,
                      n > 6 ? (int)a[6] : -1, n > 5 ? (int)a[5] : -1, 0, 0);
+            expect(L, ";");
             return;
         }
         if (!strcmp(id, "euclid")) {
@@ -781,9 +781,10 @@ static void pat_statement(Lx *L, Pattern *p)
                 return;
             }
         }
+        /* store before the ';' is read, so errors name this line */
+        if (!(note == NOTE_EMPTY && inst < 0 && !fx))
+            put_note(L, p, (int)row, (int)track, note == NOTE_EMPTY ? -1 : note, inst, vel, prob, len, fx, fxv);
         expect(L, ";");
-        if (note == NOTE_EMPTY && inst < 0 && !fx) return;
-        put_note(L, p, (int)row, (int)track, note == NOTE_EMPTY ? -1 : note, inst, vel, prob, len, fx, fxv);
     }
 }
 

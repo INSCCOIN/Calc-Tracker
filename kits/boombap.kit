@@ -1,0 +1,24 @@
+// boombap.kit - an example drum kit file. Load it with 'kit load
+// /CT/kits/boombap.kit' at the CLI, or Ctrl+O in the kit editor.
+// Each pad is a drum model (kick snare clap chat ohat tom rim cowbell
+// crash ride shaker zap blip noise conga clave) with its settings, or a
+// WAV file: sample = "/CT/samples/kits/acoustic/kck.wav";
+
+kit "boombap" {
+    pad 1 = kick    { name = "KCK"; tune = -3; decay = 76; tone = 30; level = 125; }
+    pad 2 = snare   { name = "SNR"; tune = -1; decay = 68; tone = 50; level = 115; room = 40; }
+    pad 3 = rim     { name = "RIM"; tune = -4; level = 100; }
+    pad 4 = chat    { name = "CHH"; tune = -2; decay = 58; tone = 40; level = 85; choke = 1; crush = 9; }
+    pad 5 = ohat    { name = "OHH"; tune = -2; decay = 60; tone = 40; level = 80; choke = 1; crush = 9; }
+    pad 6 = tom     { name = "LTM"; tune = -6; decay = 70; level = 105; }
+    pad 7 = tom     { name = "HTM"; tune = 1; decay = 70; level = 105; }
+    pad 8 = shaker  { name = "SHK"; level = 80; }
+    pad 9 = clap    { name = "CLP"; tune = -2; decay = 72; level = 105; }
+    pad 10 = cowbell { name = "COW"; tune = -3; level = 70; }
+    pad 11 = crash  { name = "CRS"; tune = -4; decay = 60; level = 75; crush = 8; }
+    pad 12 = ride   { name = "RID"; tune = -3; level = 70; }
+    pad 13 = conga  { name = "CNG"; tune = -2; level = 95; }
+    pad 14 = clave  { name = "CLV"; level = 85; }
+    pad 15 = noise  { name = "VIN"; tune = -12; decay = 30; tone = 10; level = 35; crush = 4; }
+    pad 16 = zap    { name = "ZAP"; tune = -5; level = 85; }
+}
