@@ -941,7 +941,7 @@ static const char *help_text[] = {
     "F1 help    F2 pattern   F3 drum pads",
     "F4 inst    F5 play song F6 song/chains",
     "F7 perform F8 mixer     F9 sampler",
-    "F10 CLI    Esc back     : command",
+    "F10/Ctrl+Q CLI  Esc back  : command",
     "",
     "-- everywhere --",
     "Enter     play/stop the pattern",

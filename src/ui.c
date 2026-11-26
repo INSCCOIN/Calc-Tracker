@@ -1032,7 +1032,7 @@ int ui_tracker_key(int k)
     case KEY_F7: U.view = V_PERF; return 1;
     case KEY_F8: U.view = V_MIX; return 1;
     case KEY_F9: U.view = V_SAMPLER; return 1;
-    case KEY_F10: U.quit = 1; return 1;
+    case KEY_F10: case KEY_CTRL('q'): U.quit = 1; return 1;
     case '\n': case '\r': ui_play_toggle(PLAY_PATTERN); return 1;
     case KEY_CTRL('s'): ui_save_song(0); return 1;
     case KEY_CTRL('o'): ui_command("load"); return 1;

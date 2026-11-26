@@ -30,7 +30,7 @@ Hold BOOTSEL while plugging the Pico in over USB (or type `bootsel` in an older 
 
 1. On first boot, Calc-Tracker writes `/CT/calctracker.conf` with every setting.
 2. Type `install` at the prompt. This writes the demo songs to `/CT/WIP`, renders the acoustic and 808 kits to WAV in `/CT/samples/kits`, adds an example kit to `/CT/kits` and a drum loop to `/CT/loops`.
-3. Type `t` (or `tracker`) to open the tracker, and press **Enter** to play the pattern or **F5** to play the whole song. **F10** goes back to the command line.
+3. Type `t` (or `tracker`) to open the tracker, and press **Enter** to play the pattern or **F5** to play the whole song. **F10** (or **Ctrl+Q**) goes back to the command line.
 
 By default it starts straight in the tracker (`boot_tracker = 1`). Holding **Esc** at power-on gives safe mode, which skips the clock change and autoexec.
 
@@ -51,7 +51,7 @@ One row is one 1/16 step. An empty cell holds the note above it: rows where a no
 | F7 | Performance: mute/solo, pattern launch and queue, scenes, fills, looper |
 | F8 | Mixer: track volume/pan/send/crush plus master delay, compressor, clipper and groove |
 | F9 | Sampler: import WAVs and loops, slice, stretch, reverse, looper, bounce |
-| F10 | Command line |
+| F10 / Ctrl+Q | Command line (`:q` works too) |
 | `n` | Step view: tracks x steps, like an x0x box |
 
 ### Pattern keys

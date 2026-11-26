@@ -111,6 +111,8 @@ int kbd_poll(void)
     update_modifiers(code, state);
     if (state != ST_PRESSED && state != ST_HOLD) return 0;
     if (code == KEY_CTRL_CODE || code == KEY_ALT_CODE || code == KEY_LSHIFT_CODE || code == KEY_RSHIFT_CODE) return 0;
+    /* the keyboard controller sends F10 (Shift+F5) as 0x90, not 0x8A */
+    if (code == 0x90) return KEY_F10;
     if (modifiers & (MOD_SHIFT_L | MOD_SHIFT_R)) {
         /* shift + arrows select in the tracker and the editor */
         switch (code) {
